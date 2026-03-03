@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Panel Vendedor - Petwalk</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+
+  <style>
+    body {
+      background-color: #f4efe6;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      background-color: #1f3a5f !important;
+      padding: 12px 0;
+    }
+
+    .navbar-brand, .nav-link {
+      color: #fff !important;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .nav-link:hover {
+      color: #d8cfc4 !important;
+    }
+
+    /* BOTON CERRAR SESION */
+    .btn-logout {
+      background-color: #3e6ea1;
+      color: #fff;
+      border: none;
+      border-radius: 25px;
+      padding: 6px 15px;
+    }
+
+    .btn-logout:hover {
+      background-color: #162b46;
+    }
+
+    /* TITULOS */
+    .section-title {
+      color: #1f3a5f;
+      margin-bottom: 25px;
+      font-weight: 700;
+    }
+
+    /* CARDS */
+    .card {
+      border: none;
+      border-radius: 15px;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    /* BOTONES */
+    .btn-primary,
+    .btn-success,
+    .btn-danger {
+      background-color: #1f3a5f;
+      border: none;
+      border-radius: 20px;
+    }
+
+    .btn-primary:hover,
+    .btn-success:hover,
+    .btn-danger:hover {
+      background-color: #162b46;
+    }
+
+    /* TABLAS */
+    .table thead {
+      background-color: #3e6ea1;
+      color: white;
+    }
+
+    /* FOOTER */
+    footer {
+      background-color: #1f3a5f;
+      color: white;
+      padding: 12px 0;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .contenido { display: none; }
+    .activo { display: block; }
+
+  </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">🐾 Petwalk</a>
+
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="#" onclick="mostrarSeccion('empresa')">Tu Información</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" onclick="mostrarSeccion('productos')">Productos</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" onclick="mostrarSeccion('servicios')">Servicios</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" onclick="mostrarSeccion('inventario')">Movimientos</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" onclick="mostrarSeccion('comentarios')">Solicitudes</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" onclick="mostrarSeccion('historial')">Historial</a></li>
+      </ul>
+    </div>
+
+<a href="{% url 'logout' %}" class="btn btn-logout">
+    Cerrar Sesión
+</a>
+  </div>
+</nav>
+
+<div class="container my-5">
+
+  <!-- EMPRESA -->
+  <div id="empresa" class="contenido activo">
+    <h2 class="section-title">Información Usuario</h2>
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label>Nombre:</label>
+        <input type="text" class="form-control" value="Valentina" disabled>
+      </div>
+      <div class="col-md-6">
+        <label>Apellido:</label>
+        <input type="text" class="form-control" value="Cely" disabled>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCTOS -->
+  <div id="productos" class="contenido">
+    <h2 class="section-title">Productos</h2>
+
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5>Alimento Premium</h5>
+        <p>Precio: $89.900</p>
+        <p>Stock: 20</p>
+        <button class="btn btn-success">Editar</button>
+        <button class="btn btn-danger">Bloquear</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICIOS -->
+  <div id="servicios" class="contenido">
+    <h2 class="section-title">Servicios</h2>
+
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5>Baño y Peluquería</h5>
+        <p>Precio: $45.000</p>
+        <p>Descripción: Servicio completo de higiene.</p>
+        <button class="btn btn-primary">Editar</button>
+        <button class="btn btn-danger">Eliminar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- INVENTARIO -->
+  <div id="inventario" class="contenido">
+    <h2 class="section-title">Movimientos</h2>
+
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>Tipo</th>
+          <th>Producto</th>
+          <th>Cantidad</th>
+          <th>Fecha</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Entrada</td>
+          <td>Alimento Premium</td>
+          <td>10</td>
+          <td>03/03/2026</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SOLICITUDES -->
+  <div id="comentarios" class="contenido">
+    <h2 class="section-title">Solicitudes de Servicio</h2>
+
+    <div class="card">
+      <div class="card-body">
+        <h5>Baño Mascota</h5>
+        <p><strong>Cliente:</strong> Camila Rodríguez</p>
+        <p><strong>Fecha:</strong> 05/03/2026</p>
+        <p><strong>Estado:</strong> Pendiente</p>
+        <button class="btn btn-success">Aceptar</button>
+        <button class="btn btn-danger">Rechazar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HISTORIAL -->
+  <div id="historial" class="contenido">
+    <h2 class="section-title">Historial de Servicios</h2>
+
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>Cliente</th>
+          <th>Servicio</th>
+          <th>Fecha</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Camila Rodríguez</td>
+          <td>Baño</td>
+          <td>01/03/2026</td>
+          <td>Finalizado</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<footer>
+  <p>&copy; 2026 Petwalk - Todos los derechos reservados 🐾</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+function mostrarSeccion(id) {
+  const secciones = document.querySelectorAll('.contenido');
+  secciones.forEach(sec => sec.classList.remove('activo'));
+  document.getElementById(id).classList.add('activo');
+}
+</script>
+
+</body>
+</html>
